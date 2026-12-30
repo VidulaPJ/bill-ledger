@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0D0F11">
+<meta name="theme-color" content="#3B1F4A">
 <title>Bill Ledger — free bill &amp; receipt tracker for Android, with Excel</title>
 <meta name="description" content="Free offline Android app: photograph bills and supermarket receipts, see where your money goes, track what each item costs you every month (milk, rice, fuel…) and keep an Excel workbook that updates itself. No account, no internet permission.">
 <link rel="canonical" href="https://vidulapj.github.io/bill-ledger/">
@@ -15,87 +15,90 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bill Ledger", "operatingSystem": "Android 8+", "applicationCategory": "FinanceApplication", "description": "Reads bills and receipts on the phone, sorts spending by category, tracks each item's cost by month and year, and keeps an Excel workbook up to date. Works offline.", "url": "https://vidulapj.github.io/bill-ledger/", "downloadUrl": "https://github.com/VidulaPJ/bill-ledger/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}, "author": {"@type": "Person", "name": "Vidula"}}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D5DBE0'/%3E%3Cpath d='M20 12h24v40l-4-3-4 3-4-3-4 3-4-3-4 3z' fill='%23fff' stroke='%230D0F11' stroke-width='2.5'/%3E%3Crect x='32' y='38' width='9' height='5' fill='%23E8251A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233B1F4A'/%3E%3Cpath d='M20 17h20v30l-3-2.2-2.8 2.2-2.8-2.2-2.8 2.2-2.8-2.2-2.8 2.2L20 44.8z' fill='%23FAF7F3'/%3E%3Crect x='24' y='35' width='12' height='3' fill='%233E9C8F'/%3E%3Ccircle cx='46' cy='20' r='4' fill='%233E9C8F'/%3E%3C/svg%3E">
 <style>
-  /* Bill Ledger's own colours: steel panel, black ink, white cards, one alarm red */
-  :root { --steel:#D5DBE0; --steel-2:#E9EDF0; --ink:#0D0F11; --muted:#4D565E; --line:#C9D0D6; --red:#E8251A;
-          --red-dark:#B81B12; --card:#FFFFFF; --good:#1E7B4A; }
+  /* Vidula's apps brand, "Plum & gold": plum, ivory page, charcoal text, gold brand marks; jade is Bill Ledger's accent */
+  :root { --plum:#3B1F4A; --plum-2:#4A2B5C; --gold:#E7A93A; --jade:#3E9C8F; --jade-deep:#2A7A6F; --ivory:#FAF7F3;
+          --mist:#F1EAF2; --mist-2:#EFE8F0; --ink:#221C26; --muted:#6B6170; --line:#E7E1E8; --card:#FFFFFF; --good:#2A7A6F;
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-         color: var(--ink); background: #fff; line-height: 1.55; }
-  a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: .15em; }
+         color: var(--ink); background: var(--ivory); line-height: 1.55; }
+  a { color: var(--plum); text-decoration-color: var(--jade); text-underline-offset: .15em; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-  header.top { background: var(--ink); color: #fff; border-bottom: 3px solid var(--red); }
+  header.top { background: var(--plum); color: var(--ivory); border-bottom: 3px solid var(--gold); }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
-  .brand i { width: 14px; height: 14px; border-radius: 3px; background: var(--red); display: inline-block; }
+  .brand i { width: 14px; height: 14px; border-radius: 50%; background: var(--jade); display: inline-block; }
   header.top nav { display: flex; align-items: center; }
-  header.top nav a { color: #C9D0D6; text-decoration: none; margin-left: 18px; font-size: 14px; }
+  header.top nav a { color: #D9CCE0; text-decoration: none; margin-left: 18px; font-size: 14px; }
   header.top nav a:hover { color: #fff; }
-  header.top nav a.nav-dl { background: var(--red); color: #fff; font-weight: 700; padding: 7px 14px; border-radius: 9px; }
+  header.top nav a.nav-dl { background: var(--jade-deep); color: #fff; font-weight: 700; padding: 7px 14px; border-radius: 9px; }
 
-  .hero { background: var(--steel); padding: 56px 0 44px; }
+  .hero { background: var(--mist); padding: 56px 0 44px; }
   .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
   h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.6px; text-wrap: balance; }
-  h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--red);
+  h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--jade);
           text-decoration-thickness: .1em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
   .lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-flex; flex-direction: column; padding: 13px 20px; border-radius: 12px; text-decoration: none;
-         font-weight: 650; min-width: 230px; border: 2px solid var(--ink); }
+         font-weight: 650; min-width: 230px; border: 2px solid var(--plum); }
   .btn small { font-weight: 450; font-size: 12.5px; opacity: .85; }
-  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-  .btn.secondary { background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--plum); border-color: var(--plum); color: var(--ivory); }
+  .btn.secondary { background: #fff; color: var(--plum); border-color: var(--jade); }
   .btn:hover { filter: brightness(1.06); }
   .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 14px; color: var(--muted); }
-  .trust span::before { content: "✓ "; color: var(--red); font-weight: 700; }
+  .trust span::before { content: "✓ "; color: var(--jade-deep); font-weight: 700; }
   .notes { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
 
   /* a phone-sized picture of the app's overview */
   .phone { justify-self: center; width: 300px; background: #fff; border-radius: 30px; padding: 14px;
-           box-shadow: 0 22px 50px rgba(13,15,17,.22), 0 0 0 9px var(--ink); }
-  .phone .readout { background: var(--ink); color: #fff; border-radius: 16px; padding: 14px 16px; }
+           box-shadow: 0 22px 50px rgba(59,31,74,.22), 0 0 0 9px var(--plum); }
+  .phone .readout { background: var(--plum); color: var(--ivory); border-radius: 16px; padding: 14px 16px; }
   .phone .readout small { opacity: .7; font-size: 12px; }
   .phone .readout b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.5px; }
-  .phone .readout .down { color: #7BD88F; font-size: 12.5px; font-weight: 600; }
+  .phone .readout .down { color: #7FD1C4; font-size: 12.5px; font-weight: 600; }
   .phone h4 { margin: 14px 2px 6px; font-size: 13px; }
   .strip { margin: 7px 2px; font-size: 12.5px; }
   .strip .top { display: flex; justify-content: space-between; }
-  .strip .track { height: 8px; background: var(--steel); border-radius: 3px; margin-top: 3px; overflow: hidden; }
-  .strip .fill { height: 100%; background: var(--ink); border-radius: 3px; }
-  .strip.first .fill { background: var(--red); }
-  .milk { margin-top: 12px; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
+  .strip .track { height: 8px; background: var(--mist-2); border-radius: 3px; margin-top: 3px; overflow: hidden; }
+  .strip .fill { height: 100%; background: var(--plum); border-radius: 3px; }
+  .strip.first .fill { background: var(--jade); }
+  .milk { margin-top: 12px; border: 1px solid var(--line); border-left: 4px solid var(--jade); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
   .milk b { display: block; font-size: 13px; }
   .milk .row { display: flex; justify-content: space-between; color: var(--muted); }
 
   section { padding: 48px 0; }
-  section.alt { background: var(--steel-2); }
+  section.alt { background: var(--card); }
+  h1, h2 { color: var(--plum); }
+  section.alt .feature { background: var(--ivory); }
   h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.3px; }
   .sub { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .feature { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 14px; padding: 18px;
-             box-shadow: 0 1px 3px rgba(13,15,17,.06); }
-  .feature.red { border-top-color: var(--red); }
+  .feature { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--plum); border-radius: 14px; padding: 18px;
+             box-shadow: 0 1px 3px rgba(59,31,74,.06); }
+  .feature.red { border-top-color: var(--jade); }
   .feature h3 { margin: 0 0 6px; font-size: 16.5px; }
   .feature p { margin: 0; color: var(--muted); font-size: 15px; }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   .two ol, .two ul { margin: 0; padding-left: 22px; }
   .two li { margin: 7px 0; }
-  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--jade); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
 
   /* the Excel sheets, drawn as tabs with a small table */
   .sheet { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
-  .tabs { display: flex; gap: 2px; background: var(--steel); padding: 6px 6px 0; overflow-x: auto; }
-  .tabs span { background: #EEF1F3; padding: 5px 10px; border-radius: 7px 7px 0 0; white-space: nowrap; color: var(--muted); }
-  .tabs span.on { background: #fff; color: var(--ink); font-weight: 650; }
+  .tabs { display: flex; gap: 2px; background: var(--mist-2); padding: 6px 6px 0; overflow-x: auto; }
+  .tabs span { background: #F7F3F8; padding: 5px 10px; border-radius: 7px 7px 0 0; white-space: nowrap; color: var(--muted); }
+  .tabs span.on { background: #fff; color: var(--plum); font-weight: 650; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 7px 10px; border-bottom: 1px solid #EEF1F3; text-align: left; }
-  th { background: #F7F8F9; font-weight: 650; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #F1ECF2; text-align: left; }
+  th { background: #F7F3F8; font-weight: 650; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  code { background: #EEF1F3; padding: 1px 5px; border-radius: 5px; font-size: 13px; word-break: break-all; }
+  code { background: #F1EAF2; padding: 1px 5px; border-radius: 5px; font-size: 13px; white-space: nowrap; }
   details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
   details summary { cursor: pointer; font-weight: 650; }
   details p { margin: 8px 0 2px; color: var(--muted); }
@@ -108,12 +111,12 @@
   .support { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; }
   .upi-id { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; font-size: 15px; }
   .upi-id span { color: var(--muted); }
-  .upi-id code { font-size: 17px; padding: 6px 10px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .upi-id code { font-size: 17px; padding: 6px 10px; background: #fff; border: 1px solid var(--line); color: var(--plum); }
   .upi-id button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; cursor: pointer;
-                   background: #fff; color: var(--ink); border: 2px solid var(--red); }
+                   background: #fff; color: var(--plum); border: 2px solid var(--gold); }
   .upi-pay { display: none; }
   .fine { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
-  .qr { margin: 0; text-align: center; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--red);
+  .qr { margin: 0; text-align: center; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold);
         border-radius: 14px; padding: 14px 14px 10px; }
   .qr img { display: block; image-rendering: pixelated; }
   .qr figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }

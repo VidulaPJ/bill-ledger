@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0F11">
+<title>Bill Ledger — free bill &amp; receipt tracker for Android, with Excel</title>
+<meta name="description" content="Free offline Android app: photograph bills and supermarket receipts, see where your money goes, track what each item costs you every month (milk, rice, fuel…) and keep an Excel workbook that updates itself. No account, no internet permission.">
+<link rel="canonical" href="https://vidulapj.github.io/bill-ledger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bill Ledger — snap your bills, see where the money goes">
+<meta property="og:description" content="Photograph bills and long supermarket receipts. Bill Ledger sorts them, tracks every item month by month and keeps an Excel workbook up to date. Free, offline, Android.">
+<meta property="og:url" content="https://vidulapj.github.io/bill-ledger/">
+<meta property="og:image" content="https://vidulapj.github.io/bill-ledger/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Bill Ledger", "operatingSystem": "Android 8+", "applicationCategory": "FinanceApplication", "description": "Reads bills and receipts on the phone, sorts spending by category, tracks each item's cost by month and year, and keeps an Excel workbook up to date. Works offline.", "url": "https://vidulapj.github.io/bill-ledger/", "downloadUrl": "https://github.com/VidulaPJ/bill-ledger/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AED"}, "author": {"@type": "Person", "name": "Vidula"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D5DBE0'/%3E%3Cpath d='M20 12h24v40l-4-3-4 3-4-3-4 3-4-3-4 3z' fill='%23fff' stroke='%230D0F11' stroke-width='2.5'/%3E%3Crect x='32' y='38' width='9' height='5' fill='%23E8251A'/%3E%3C/svg%3E">
+<style>
+  /* Bill Ledger's own colours: steel panel, black ink, white cards, one alarm red */
+  :root { --steel:#D5DBE0; --steel-2:#E9EDF0; --ink:#0D0F11; --muted:#4D565E; --line:#C9D0D6; --red:#E8251A;
+          --red-dark:#B81B12; --card:#FFFFFF; --good:#1E7B4A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+         color: var(--ink); background: #fff; line-height: 1.55; }
+  a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: .15em; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { background: var(--ink); color: #fff; border-bottom: 3px solid var(--red); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+  .brand i { width: 14px; height: 14px; border-radius: 3px; background: var(--red); display: inline-block; }
+  header.top nav { display: flex; align-items: center; }
+  header.top nav a { color: #C9D0D6; text-decoration: none; margin-left: 18px; font-size: 14px; }
+  header.top nav a:hover { color: #fff; }
+  header.top nav a.nav-dl { background: var(--red); color: #fff; font-weight: 700; padding: 7px 14px; border-radius: 9px; }
+
+  .hero { background: var(--steel); padding: 56px 0 44px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.6px; text-wrap: balance; }
+  h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--red);
+          text-decoration-thickness: .1em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; flex-direction: column; padding: 13px 20px; border-radius: 12px; text-decoration: none;
+         font-weight: 650; min-width: 230px; border: 2px solid var(--ink); }
+  .btn small { font-weight: 450; font-size: 12.5px; opacity: .85; }
+  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.secondary { background: #fff; color: var(--ink); }
+  .btn:hover { filter: brightness(1.06); }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .trust span::before { content: "✓ "; color: var(--red); font-weight: 700; }
+  .notes { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* a phone-sized picture of the app's overview */
+  .phone { justify-self: center; width: 300px; background: #fff; border-radius: 30px; padding: 14px;
+           box-shadow: 0 22px 50px rgba(13,15,17,.22), 0 0 0 9px var(--ink); }
+  .phone .readout { background: var(--ink); color: #fff; border-radius: 16px; padding: 14px 16px; }
+  .phone .readout small { opacity: .7; font-size: 12px; }
+  .phone .readout b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.5px; }
+  .phone .readout .down { color: #7BD88F; font-size: 12.5px; font-weight: 600; }
+  .phone h4 { margin: 14px 2px 6px; font-size: 13px; }
+  .strip { margin: 7px 2px; font-size: 12.5px; }
+  .strip .top { display: flex; justify-content: space-between; }
+  .strip .track { height: 8px; background: var(--steel); border-radius: 3px; margin-top: 3px; overflow: hidden; }
+  .strip .fill { height: 100%; background: var(--ink); border-radius: 3px; }
+  .strip.first .fill { background: var(--red); }
+  .milk { margin-top: 12px; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
+  .milk b { display: block; font-size: 13px; }
+  .milk .row { display: flex; justify-content: space-between; color: var(--muted); }
+
+  section { padding: 48px 0; }
+  section.alt { background: var(--steel-2); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.3px; }
+  .sub { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 14px; padding: 18px;
+             box-shadow: 0 1px 3px rgba(13,15,17,.06); }
+  .feature.red { border-top-color: var(--red); }
+  .feature h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .two ol, .two ul { margin: 0; padding-left: 22px; }
+  .two li { margin: 7px 0; }
+  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+
+  /* the Excel sheets, drawn as tabs with a small table */
+  .sheet { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+  .tabs { display: flex; gap: 2px; background: var(--steel); padding: 6px 6px 0; overflow-x: auto; }
+  .tabs span { background: #EEF1F3; padding: 5px 10px; border-radius: 7px 7px 0 0; white-space: nowrap; color: var(--muted); }
+  .tabs span.on { background: #fff; color: var(--ink); font-weight: 650; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #EEF1F3; text-align: left; }
+  th { background: #F7F8F9; font-weight: 650; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  code { background: #EEF1F3; padding: 1px 5px; border-radius: 5px; font-size: 13px; word-break: break-all; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 650; }
+  details p { margin: 8px 0 2px; color: var(--muted); }
+
+  .feedback-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .feedback-card h2 { margin: 0 0 6px; }
+  .feedback-card p { margin: 0; color: var(--muted); max-width: 560px; }
+
+  .support { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; }
+  .upi-id { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; font-size: 15px; }
+  .upi-id span { color: var(--muted); }
+  .upi-id code { font-size: 17px; padding: 6px 10px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .upi-id button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+                   background: #fff; color: var(--ink); border: 2px solid var(--red); }
+  .upi-pay { display: none; }
+  .fine { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+  .qr { margin: 0; text-align: center; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--red);
+        border-radius: 14px; padding: 14px 14px 10px; }
+  .qr img { display: block; image-rendering: pixelated; }
+  .qr figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  @media (max-width: 820px) {
+    .hero .wrap, .two, .support { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    header.top nav a { display: none; }
+    header.top nav a.nav-dl { display: inline-block; margin-left: 0; }
+    .btn { min-width: 0; flex: 1 1 100%; }
+    .qr { justify-self: center; }
+    .upi-pay { display: inline-flex; }   /* on a phone: open the UPI app directly */
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><i></i> Bill Ledger</div>
+    <nav><a href="#features">Features</a><a href="#excel">Excel</a><a href="#private">Privacy</a><a href="#faq">FAQ</a><a class="nav-dl" href="#download">Download</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Snap your bills.<br>See where the <em>money</em>&nbsp;goes.</h1>
+      <p class="lead">Bill Ledger reads your bills and supermarket receipts on your phone, sorts them into categories and
+        tracks what each item costs you, month after month. Milk, rice, fuel, electricity: how often you bought it, how much,
+        and what it came to. Everything goes into an Excel workbook that keeps itself up to date.</p>
+      <div class="buttons" id="download">
+        <a class="btn primary" href="https://github.com/VidulaPJ/bill-ledger/releases/latest/download/BillLedger.apk" data-goatcounter-click="download-android">
+          Download for Android <small>Android 8 or newer · about 51 MB</small></a>
+        <a class="btn secondary" href="#install">How to install <small>Two minutes, once</small></a>
+      </div>
+      <div class="trust"><span>Free</span><span>No account</span><span>No ads or tracking</span><span>No internet permission</span></div>
+      <p class="notes">Direct download while the Google Play listing is being set up (<a href="#why-play">why?</a>).
+        iPhone and computer versions are not available yet.</p>
+    </div>
+
+    <div class="phone" aria-label="Example of the app's overview: monthly total, spending by category and the milk tracker">
+      <div class="readout"><small>December</small><b>AED 8,243</b><span class="down">▼ 4% vs Nov</span></div>
+      <h4>Where the money goes</h4>
+      <div class="strip first"><div class="top"><span>Housing</span><span>AED 6,500</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      <div class="strip"><div class="top"><span>Groceries</span><span>AED 742</span></div><div class="track"><div class="fill" style="width:24%"></div></div></div>
+      <div class="strip"><div class="top"><span>Utilities</span><span>AED 612</span></div><div class="track"><div class="fill" style="width:20%"></div></div></div>
+      <div class="strip"><div class="top"><span>Telecom</span><span>AED 389</span></div><div class="track"><div class="fill" style="width:13%"></div></div></div>
+      <div class="milk"><b>Milk this month</b>
+        <div class="row"><span>Bought 6 times · 14 L</span><span>AED 94.50</span></div>
+        <div class="row"><span>Price per litre</span><span>AED 6.75</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">Made for everyday bills: the weekly supermarket run, the electricity and internet bills, fuel, the pharmacy.</p>
+    <div class="grid">
+      <div class="feature red"><h3>Photograph a bill</h3><p>Take a photo, choose photos or PDFs, or share a bill to the app from WhatsApp, email or your gallery. It reads the shop, date, total and every item line on your phone.</p></div>
+      <div class="feature red"><h3>Long receipts, too</h3><p>Hypermarket receipt longer than one photo? Shoot it in parts, top to bottom. The app joins them into one bill and counts the overlapping lines once. PDF e-receipts are read in full.</p></div>
+      <div class="feature red"><h3>Track any item</h3><p>Pick an item such as Milk and see, for each month or year, how many times you bought it, how much (for example 14 L), what it cost and the price per unit.</p></div>
+      <div class="feature"><h3>Where the money goes</h3><p>Spending by category, a month-by-month chart, your biggest payees and the recurring bills that make up your fixed monthly costs.</p></div>
+      <div class="feature"><h3>Excel that updates itself</h3><p>Link a workbook once, on the phone or in Google Drive. Every bill you add, fix or delete is written to it straight away. Edit it in Excel and load it back.</p></div>
+      <div class="feature"><h3>Catches missed lines</h3><p>If the items read don't add up to the printed total, the bill is flagged so you can add the missing line. Everything the app reads can be corrected.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="excel">
+  <div class="wrap two">
+    <div>
+      <h2>Your spending, in Excel</h2>
+      <p class="sub">The workbook has five sheets. The summary sheets use ordinary Excel formulas, so rows you add yourself are counted too.</p>
+      <ul>
+        <li><b>Bills</b>: one row per bill, with date, payee, category and total.</li>
+        <li><b>Items</b>: one row per item bought, with quantity, unit and amount.</li>
+        <li><b>Item by month</b>: times bought, quantity, cost and price per unit.</li>
+        <li><b>Item by year</b>: the same per year, with the average per month.</li>
+        <li><b>Category by month</b>: what each category cost every month.</li>
+      </ul>
+    </div>
+    <div class="sheet" aria-label="Example of the Item by month sheet">
+      <div class="tabs"><span>Bills</span><span>Items</span><span class="on">Item by month</span><span>Item by year</span><span>Category by month</span></div>
+      <table>
+        <tr><th>Item</th><th>Month</th><th class="n">Times</th><th class="n">Qty</th><th class="n">Cost</th></tr>
+        <tr><td>Milk</td><td>2026-10</td><td class="n">7</td><td class="n">16</td><td class="n">108.00</td></tr>
+        <tr><td>Milk</td><td>2026-11</td><td class="n">5</td><td class="n">12</td><td class="n">81.00</td></tr>
+        <tr><td>Milk</td><td>2026-12</td><td class="n">6</td><td class="n">14</td><td class="n">94.50</td></tr>
+        <tr><td>Rice</td><td>2026-12</td><td class="n">1</td><td class="n">5</td><td class="n">42.00</td></tr>
+        <tr><td>Eggs</td><td>2026-12</td><td class="n">3</td><td class="n">90</td><td class="n">63.00</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="private">
+  <div class="wrap two">
+    <div>
+      <h2>Private by design</h2>
+      <ul>
+        <li><b>No internet permission.</b> Android itself blocks the app from any network connection. You can check: Settings → Apps → Bill Ledger → Permissions shows no internet access.</li>
+        <li><b>Read on your phone.</b> Text recognition runs on the device. Your bill photos are never uploaded.</li>
+        <li><b>No account, no ads, no analytics.</b> Nothing about you or your spending is sent anywhere.</li>
+        <li><b>Not copied to the cloud.</b> Android's automatic cloud backup is switched off for this app. Your Excel workbook is your backup, kept wherever you choose.</li>
+      </ul>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="note" id="why-play">
+      <b>Why isn't it on Google Play?</b><br>
+      Google requires new developers to run a 14-day test with 12 testers before an app can be listed. Until then, the app is
+      shared here directly. Each file is signed by the developer and listed with a checksum, so you can confirm it hasn't been changed.
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap two">
+    <div class="feature">
+      <h3>Install on Android</h3>
+      <ol>
+        <li>Tap <b>Download for Android</b> at the top of this page.</li>
+        <li>Open the downloaded <code>BillLedger.apk</code>.</li>
+        <li>If asked, allow your browser or Files app to <b>install unknown apps</b>.</li>
+        <li>If Google Play Protect asks to scan the app, let it, then tap <b>Install</b>.</li>
+        <li>Open Bill Ledger and tap <b>Take photo</b> to add your first bill.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Updates</h2>
+      <p class="sub">Download the new version from this page and install it over the old one. Your bills stay.</p>
+      <p style="font-size:14.5px;color:var(--muted)">Check your download (optional): compare its SHA-256 with
+        <a href="https://github.com/VidulaPJ/bill-ledger/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>.
+        All versions and what changed: <a href="https://github.com/VidulaPJ/bill-ledger/releases">releases</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. No ads, no subscriptions, no in-app purchases. If you'd like to help, see <a href="#support">Support</a>.</p></details>
+    <details><summary>How do I add a long supermarket receipt?</summary><p>Tap <b>Take photo</b> and photograph the top of the receipt. When the app asks, tap <b>Add next part</b> and photograph the next section, keeping the last line or two of the previous photo in view. Repeat until the total is in a photo, then tap <b>Done</b>. With photos already in your gallery, choose them all together and pick <b>One long bill</b>.</p></details>
+    <details><summary>Which bills does it read?</summary><p>Clear printed bills and receipts in English, photographed flat and in good light. It has been tuned most on UAE and Indian supermarket, utility and telecom bills. Item names may need a quick fix the first time, and you can always type a bill in by hand. PDF e-receipts give the best results.</p></details>
+    <details><summary>Which currencies does it use?</summary><p>It recognises AED, SAR, INR, USD, EUR and GBP on bills. Choose your main currency in Settings; totals and charts count bills in that currency.</p></details>
+    <details><summary>What if I lose or change my phone?</summary><p>Link an Excel workbook in Settings and keep it in Google Drive or another place you trust. On the new phone, install Bill Ledger and use <b>Load from Excel</b>. Because the app never goes online, there is no other cloud copy.</p></details>
+    <details><summary>Something is wrong or missing</summary><p>Email <a href="mailto:vidula.rane0306@gmail.com?subject=Bill%20Ledger%20feedback">vidula.rane0306@gmail.com</a>, tap <b>Send feedback</b> in the app's Settings, or <a href="https://github.com/VidulaPJ/bill-ledger/issues">report it on GitHub</a>. Please leave out account numbers and other private details.</p></details>
+  </div>
+</section>
+
+<section class="alt" id="feedback">
+  <div class="wrap">
+    <div class="feedback-card">
+      <div>
+        <h2>Tried Bill Ledger?</h2>
+        <p>Tell us what worked, which bill it misread, or what you'd like it to track next.</p>
+      </div>
+      <a class="btn primary" href="mailto:vidula.rane0306@gmail.com?subject=Bill%20Ledger%20feedback" data-goatcounter-click="feedback-website">Send feedback <small>Opens your email app</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap support">
+    <div>
+      <h2>Support Bill Ledger</h2>
+      <p class="sub">Bill Ledger is free, with no ads and no tracking, and it will stay that way. If it helped you keep an eye
+        on your spending, you can support its development with any amount you like. It's entirely optional.</p>
+      <div class="upi-id">
+        <span>UPI ID</span>
+        <code id="upi">jadhav.vidula@oksbi</code>
+        <button type="button" id="copy-upi">Copy</button>
+      </div>
+      <a class="btn primary upi-pay" href="upi://pay?pa=jadhav.vidula@oksbi&amp;pn=Vidula%20Jadhav&amp;cu=INR&amp;tn=Bill%20Ledger%20support">Pay with a UPI app <small>GPay, PhonePe, Paytm, BHIM…</small></a>
+      <p class="fine">Payments go to Vidula Jadhav, the developer. UPI works from Indian bank accounts.</p>
+    </div>
+    <figure class="qr">
+      <img src="upi-qr.png" width="196" height="196" alt="UPI QR code for jadhav.vidula@oksbi">
+      <figcaption>Scan with any UPI app</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Bill Ledger — made by Vidula · <a href="privacy.html">Privacy</a> · <a href="#support">Support</a> · <a href="https://github.com/VidulaPJ/bill-ledger">GitHub</a></span>
+    <span>This site uses no cookies and no trackers.</span>
+  </div>
+</footer>
+<script>
+  // Open at the top; after a jump to a section, take the "#section" off the address so a reload doesn't land there.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      setTimeout(function () { history.replaceState(null, "", location.pathname + location.search); }, 0);
+    });
+  });
+  // "Copy" for the UPI ID - runs only on this page, nothing is sent anywhere
+  document.getElementById("copy-upi").addEventListener("click", function () {
+    var b = this, id = document.getElementById("upi").textContent;
+    function done() { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy"; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(id).then(done, function () {});
+  });
+</script>
+<script data-goatcounter="https://billledger.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
